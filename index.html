@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ultimate Couples Dice Game</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #111;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 { font-size: 1.8em; }
+    select, button {
+      font-size: 1em;
+      padding: 10px;
+      margin: 10px;
+      border-radius: 8px;
+      border: none;
+    }
+    .dice {
+      font-size: 3em;
+      margin: 10px;
+      animation: bounce 0.5s;
+    }
+    @keyframes bounce {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.5); }
+      100% { transform: scale(1); }
+    }
+    .task {
+      background: #222;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 10px;
+      font-size: 1.2em;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎲 Ultimate Couples Dice Game</h1>
+  <label for="theme">Choose a Theme:</label>
+  <select id="theme">
+    <option>Romantic</option>
+    <option>Silly</option>
+    <option>Raunchy</option>
+    <option>Toybox</option>
+  </select>
+  <br />
+  <button onclick="rollDice()">Roll Dice</button>
+  <div id="diceContainer">
+    <span class="dice" id="die1">🎲</span>
+    <span class="dice" id="die2">🎲</span>
+    <span class="dice" id="die3">🎲</span>
+  </div>
+  <div class="task" id="taskOutput">Roll to reveal your task!</div>
+
+  <script>
+    const tasks = {
+      Romantic: {
+        3: "Do a naked dance while your partner watches silently",
+        4: "Remove two articles of clothing yourself",
+        5: "Partner removes one article of your clothing—slowly",
+        6: "Kiss your partner anywhere they choose for 15 seconds",
+        7: "Lie down and let your partner tease you for 30 seconds",
+        8: "Switch roles: you’re the pleasure receiver for 2 rounds",
+        9: "Sensual massage for 3 minutes",
+        10: "Whisper a naughty fantasy and let them act it out",
+        11: "Act out a sexy scenario your partner chooses",
+        12: "Feed your partner something sweet—off your body if daring",
+        13: "Ice play: tease your partner’s skin for 30 seconds",
+        14: "Blindfold your partner and surprise them with a kiss",
+        15: "Simulate a steamy 'clean-up' session",
+        16: "Striptease to music—partner picks the song",
+        17: "Kiss any body part your partner chooses for 30 seconds",
+        18: "Strip completely and let your partner take control for 5 minutes"
+      },
+      Silly: {
+        3: "Wrap yourself in toilet paper and do a sexy mummy dance",
+        4: "Crawl toward your partner while meowing seductively",
+        5: "Remove two articles of clothing using only your teeth",
+        6: "Spank your own butt while making eye contact",
+        7: "Striptease narrated like a nature documentary",
+        8: "Ice cube tease while your partner kisses around it",
+        9: "Lap dance to a ridiculous song your partner picks",
+        10: "Massage your partner using a silly voice",
+        11: "Roleplay as a flirty teddy bear",
+        12: "Simulate a shower scene with exaggerated moans",
+        13: "Kiss a body part while reciting a tongue twister",
+        14: "Pretend to be a sexy vampire and 'bite' three spots",
+        15: "Cast a 'lust spell' using a random object as a wand",
+        16: "Swap underwear with your partner for the next round",
+        17: "Lick whipped cream off your partner—blindfolded",
+        18: "Strip completely and let your partner pose you like a sexy statue"
+      },
+      Raunchy: {
+        3: "Bend over and let your partner spank you while you moan their name",
+        4: "Remove clothing using only your mouth—bonus if it’s your partner’s",
+        5: "Use the dildo on yourself while your partner gives instructions",
+        6: "Kiss your partner’s body while the vibe is active",
+        7: "Ice + lube combo tease for 30 seconds",
+        8: "Insert the vibe—partner controls settings for 2 minutes",
+        9: "Simulate a 'toy cleaning' scene—make it sexy",
+        10: "Apply lube to the dildo and let your partner guide your hand",
+        11: "Roleplay as a 'toy tester' and give a dramatic review",
+        12: "Blindfold your partner and surprise them with a toy",
+        13: "Cast a 'pleasure spell' using the vibe as your wand",
+        14: "Remove your partner’s clothing using only the toy",
+        15: "Lie down and let your partner use any toy for 3 minutes",
+        16: "Wrap the vibe like a gift and 'unwrap' it with kisses",
+        17: "Invent a dirty dare using all three toys",
+        18: "Strip completely and let your partner use all toys—no talking allowed"
+      },
+      Toybox: {
+        3: "Apply lube to your partner—slowly and with eye contact",
+        4: "Turn on the remote vibe and tease your partner for 1 minute",
+        5: "Use the dildo on yourself while your partner watches",
+        6: "Kiss your partner’s body while the vibe is active",
+        7: "Ice + lube combo: tease your partner’s skin for 30 seconds",
+        8: "Insert the vibe and let your partner control the settings",
+        9: "Simulate a 'toy cleaning' scene—make it sexy and exaggerated",
+        10: "Apply lube to the dildo and let your partner guide your hand",
+        11: "Roleplay as a 'toy tester' and give a dramatic review",
+        12: "Blindfold your partner and surprise them with a toy",
+        13: "Cast a 'horny spell' using the vibe as your wand",
+        14: "Remove your partner’s clothing using only the toy",
+        15: "Lie down and let your partner use any toy on you for 3 minutes",
+        16: "Wrap the vibe in something silly and 'unwrap' it with kisses",
+        17: "Invent a dirty dare involving all three toys",
+        18: "Strip completely and let your partner use all three toys—no talking allowed"
+      }
+    };
+
+    function rollDice() {
+      const die1 = Math.floor(Math.random() * 6) + 1;
+      const die2 = Math.floor(Math.random() * 6) + 1;
+      const die3 = Math.floor(Math.random() * 6) + 1;
+      const total = die1 + die2 + die3;
+
+      document.getElementById("die1").innerText = `🎲 ${die1}`;
+      document.getElementById("die2").innerText = `🎲 ${die2}`;
+      document.getElementById("die3").innerText = `🎲 ${die3}`;
+
+      const theme = document.getElementById("theme").value;
+      const task = tasks[theme][total] || "No task found for this roll.";
+      document.getElementById("taskOutput").innerText = `🎯 Roll Total: ${total}\n${task}`;
+    }
+  </script>
+</body>
+</html>
